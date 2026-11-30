@@ -372,7 +372,7 @@ public class ReportResource {
                             logger.error(e);
                             ff.cancel(true);
                         });
-        ctx.addEndHandler().onComplete(ar -> ff.cancel(true));
+        ctx.addEndHandler(_ -> ff.cancel(true));
     }
 
     private void cleanupHelper(
