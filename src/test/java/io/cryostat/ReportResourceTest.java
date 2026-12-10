@@ -26,9 +26,6 @@ import java.util.Map;
 import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import tools.jackson.core.type.TypeReference;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
 import org.hamcrest.MatcherAssert;
@@ -38,7 +35,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.openjdk.jmc.flightrecorder.rules.IRule;
 import org.openjdk.jmc.flightrecorder.rules.RuleRegistry;
+import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.DatabindException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 @QuarkusTest
 public class ReportResourceTest {
@@ -56,8 +56,7 @@ public class ReportResourceTest {
                 "/profiling_sample.jfr",
                 "/profiling_sample.jfr.gz",
             })
-    public void testReportEndpoint(String filePath)
-            throws URISyntaxException, DatabindException {
+    public void testReportEndpoint(String filePath) throws URISyntaxException, DatabindException {
         File jfr = Paths.get(getClass().getResource(filePath).toURI()).toFile();
         String response =
                 given().contentType("multipart/form-data")
